@@ -4,83 +4,122 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QC</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23000'/><rect x='4' y='4' width='11' height='11' rx='2' fill='%230078d4'/><rect x='17' y='4' width='11' height='11' rx='2' fill='%230078d4'/><rect x='4' y='17' width='11' height='11' rx='2' fill='%230078d4'/><rect x='17' y='17' width='11' height='11' rx='2' fill='%230078d4'/><rect x='20' y='21' width='8' height='6' rx='1.5' fill='white'/><path d='M22 21v-2a2.5 2.5 0 015 0' stroke='white' stroke-width='1.5' fill='none'/><circle cx='24' cy='24' r='1' fill='%230078d4'/></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake { animation: shake 0.4s ease; }
+    @keyframes zoomIn {
+      0% { transform: scale(0); opacity: 0; }
+      60% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .err-anim { animation: zoomIn 0.4s ease; }
+  </style>
 </head>
-<h1 class="max-w-[38rem] text-[clamp(1.75rem,3vw,2.5rem)] font-[450] leading-tight tracking-[-0.02em]">Keys</h1> <br>
 <body class="bg-white p-8 max-w-2xl mx-auto">
-<h2 class="text-xl font-medium leading-7 tracking-tight">Install</h2> <br>
-<h3 class="text-sm font-semibold leading-7 tracking-tight mb-2 flex items-center gap-1.5"> For
-  <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-    <rect x="0.5" y="0.5" width="6.5" height="6.5" rx="1.5" fill="#0078d4"/>
-    <rect x="9" y="0.5" width="6.5" height="6.5" rx="1.5" fill="#0078d4"/>
-    <rect x="0.5" y="9" width="6.5" height="6.5" rx="1.5" fill="#0078d4"/>
-    <rect x="9" y="9" width="6.5" height="6.5" rx="1.5" fill="#0078d4"/>
-  </svg>
-  <span>Copy Below Line In PowerShell</span>
-</h3>   
-  <div class="mt-5">
+
+<!-- Password Gate -->
+<div id="gate" class="fixed inset-0 z-50 flex items-center justify-center bg-white">
+  <div class="text-center">
+    <h2 class="text-lg font-semibold mb-4">Enter Password</h2>
+    <form onsubmit="checkPass(event)" class="flex gap-2 justify-center">
+      <input type="password" id="pw" placeholder="Password" autofocus
+        class="border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+      <button type="submit" class="bg-black text-white rounded-lg px-4 py-2 text-sm hover:bg-gray-800">Go</button>
+    </form>
+    <p id="err" class="text-red-500 text-sm mt-2 hidden">🚫 <b>Not even close.</b> 💀💀💀</p>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div id="content" class="hidden">
+
+  <h1 class="max-w-[38rem] text-[clamp(1.75rem,3vw,2.5rem)] font-[450] leading-tight tracking-[-0.02em] mb-8">Keys</h1>
+  <h2 class="text-xl font-medium leading-7 tracking-tight mb-4">Install</h2>
+
+  <!-- Windows -->
+  <h3 class="text-sm font-semibold leading-7 tracking-tight mb-2 flex items-center gap-1.5">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+      <rect x="0.5" y="0.5" width="6.5" height="6.5" rx="1.5" fill="#0078d4"/>
+      <rect x="9" y="0.5" width="6.5" height="6.5" rx="1.5" fill="#0078d4"/>
+      <rect x="0.5" y="9" width="6.5" height="6.5" rx="1.5" fill="#0078d4"/>
+      <rect x="9" y="9" width="6.5" height="6.5" rx="1.5" fill="#0078d4"/>
+      <rect x="10.5" y="11" width="5" height="4" rx="1" fill="white"/>
+      <path d="M11.5 11V9.5a1.5 1.5 0 013 0" stroke="white" stroke-width="1.2" fill="none"/>
+      <circle cx="13" cy="13" r="0.8" fill="#0078d4"/>
+    </svg>
+    <span>Copy Below Line In PowerShell</span>
+  </h3>
+  <div class="mt-2 mb-8">
     <div class="flex items-center gap-2 rounded-xl bg-black/[0.04] py-3 pl-5 pr-3">
-      <code class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-sm leading-[22px]">
-        irm https://is.gd/wqckey | iex
-      </code>
+      <code class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-sm leading-[22px]">irm https://is.gd/wqckey | iex</code>
       <button type="button" onclick="copyToClipboard(this)" aria-label="Copy command"
         class="flex h-8 w-8 flex-none items-center justify-center rounded-lg text-black/60 hover:bg-black/[0.08] hover:text-black">
-        <svg class="copy-icon h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 00-2.25-2.25H6A2.25 2.25 0 003.75 6v8.25A2.25 2.25 0 006 16.5h2.25m8.25-8.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-7.5A2.25 2.25 0 018.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 00-2.25 2.25v6"/>
-        </svg>
-        <svg class="check-icon hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
-        </svg>
+        <svg class="copy-icon h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 00-2.25-2.25H6A2.25 2.25 0 003.75 6v8.25A2.25 2.25 0 006 16.5h2.25m8.25-8.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-7.5A2.25 2.25 0 018.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 00-2.25 2.25v6"/></svg>
+        <svg class="check-icon hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
       </button>
     </div>
   </div>
 
-  <script>
-    function copyToClipboard(btn) {
-      const code = btn.parentElement.querySelector('code').textContent.trim();
-      navigator.clipboard.writeText(code).then(() => {
-        btn.querySelector('.copy-icon').classList.add('hidden');
-        btn.querySelector('.check-icon').classList.remove('hidden');
-        setTimeout(() => {
-          btn.querySelector('.copy-icon').classList.remove('hidden');
-          btn.querySelector('.check-icon').classList.add('hidden');
-        }, 2000);
-      });
-    }
-  </script> <br>
-<h3 class="text-sm font-semibold leading-7 tracking-tight mb-2 flex items-center gap-1.5"> For
-  <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/microsoft-office.svg" width="14" height="14" alt="Office">
-  <span>Copy Below Line In PowerShell</span>
-</h3>      
-  <div class="mt-5">
+  <!-- Office -->
+  <h3 class="text-sm font-semibold leading-7 tracking-tight mb-2 flex items-center gap-1.5">
+    <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/microsoft-office.svg" width="14" height="14" alt="Office">
+    <span>Copy Below Line In PowerShell</span>
+  </h3>
+  <div class="mt-2">
     <div class="flex items-center gap-2 rounded-xl bg-black/[0.04] py-3 pl-5 pr-3">
-      <code class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-sm leading-[22px]">
-        irm https://is.gd/qckey | iex
-      </code>
+      <code class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-sm leading-[22px]">irm https://is.gd/qckey | iex</code>
       <button type="button" onclick="copyToClipboard(this)" aria-label="Copy command"
         class="flex h-8 w-8 flex-none items-center justify-center rounded-lg text-black/60 hover:bg-black/[0.08] hover:text-black">
-        <svg class="copy-icon h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 00-2.25-2.25H6A2.25 2.25 0 003.75 6v8.25A2.25 2.25 0 006 16.5h2.25m8.25-8.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-7.5A2.25 2.25 0 018.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 00-2.25 2.25v6"/>
-        </svg>
-        <svg class="check-icon hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
-        </svg>
+        <svg class="copy-icon h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 00-2.25-2.25H6A2.25 2.25 0 003.75 6v8.25A2.25 2.25 0 006 16.5h2.25m8.25-8.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-7.5A2.25 2.25 0 018.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 00-2.25 2.25v6"/></svg>
+        <svg class="check-icon hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
       </button>
     </div>
   </div>
 
-  <script>
-    function copyToClipboard(btn) {
-      const code = btn.parentElement.querySelector('code').textContent.trim();
-      navigator.clipboard.writeText(code).then(() => {
-        btn.querySelector('.copy-icon').classList.add('hidden');
-        btn.querySelector('.check-icon').classList.remove('hidden');
-        setTimeout(() => {
-          btn.querySelector('.copy-icon').classList.remove('hidden');
-          btn.querySelector('.check-icon').classList.add('hidden');
-        }, 2000);
-      });
+</div>
+
+<script>
+  const PASSWORD = "Qc";
+
+  function checkPass(e) {
+    e.preventDefault();
+    const pw = document.getElementById('pw');
+    if (pw.value === PASSWORD) {
+      document.getElementById('gate').classList.add('hidden');
+      document.getElementById('content').classList.remove('hidden');
+    } else {
+      const err = document.getElementById('err');
+      err.classList.remove('hidden', 'err-anim');
+      void err.offsetWidth;
+      err.classList.add('err-anim');
+
+      pw.value = '';
+      pw.focus();
+      pw.classList.add('shake');
+      setTimeout(() => pw.classList.remove('shake'), 400);
     }
-  </script>
+  }
+
+  function copyToClipboard(btn) {
+    const code = btn.parentElement.querySelector('code').textContent.trim();
+    navigator.clipboard.writeText(code).then(() => {
+      btn.querySelector('.copy-icon').classList.add('hidden');
+      btn.querySelector('.check-icon').classList.remove('hidden');
+      setTimeout(() => {
+        btn.querySelector('.copy-icon').classList.remove('hidden');
+        btn.querySelector('.check-icon').classList.add('hidden');
+      }, 2000);
+    });
+  }
+</script>
 </body>
 </html>   
