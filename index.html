@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<h1 class="max-w-[38rem] text-[clamp(1.75rem,3vw,2.5rem)] font-[450] leading-tight tracking-[-0.02em]">Keys</h1> <br>
+<body class="bg-white p-8 max-w-2xl mx-auto">
+<h2 class="text-xl font-medium leading-7 tracking-tight">Install</h2> <br>
+<h3 class="text-sm font-semibold leading-7 tracking-tight mb-2 flex items-center gap-1.5"> For
+  <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+    <rect x="0.5" y="0.5" width="6.5" height="6.5" rx="1.5" fill="#0078d4"/>
+    <rect x="9" y="0.5" width="6.5" height="6.5" rx="1.5" fill="#0078d4"/>
+    <rect x="0.5" y="9" width="6.5" height="6.5" rx="1.5" fill="#0078d4"/>
+    <rect x="9" y="9" width="6.5" height="6.5" rx="1.5" fill="#0078d4"/>
+  </svg>
+  <span>Copy Below Line In PowerShell</span>
+</h3>   
+  <div class="mt-5">
+    <div class="flex items-center gap-2 rounded-xl bg-black/[0.04] py-3 pl-5 pr-3">
+      <code class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-sm leading-[22px]">
+        irm https://is.gd/qckey | iex
+      </code>
+      <button type="button" onclick="copyToClipboard(this)" aria-label="Copy command"
+        class="flex h-8 w-8 flex-none items-center justify-center rounded-lg text-black/60 hover:bg-black/[0.08] hover:text-black">
+        <svg class="copy-icon h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 00-2.25-2.25H6A2.25 2.25 0 003.75 6v8.25A2.25 2.25 0 006 16.5h2.25m8.25-8.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-7.5A2.25 2.25 0 018.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 00-2.25 2.25v6"/>
+        </svg>
+        <svg class="check-icon hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function copyToClipboard(btn) {
+      const code = btn.parentElement.querySelector('code').textContent.trim();
+      navigator.clipboard.writeText(code).then(() => {
+        btn.querySelector('.copy-icon').classList.add('hidden');
+        btn.querySelector('.check-icon').classList.remove('hidden');
+        setTimeout(() => {
+          btn.querySelector('.copy-icon').classList.remove('hidden');
+          btn.querySelector('.check-icon').classList.add('hidden');
+        }, 2000);
+      });
+    }
+  </script> <br>
+<h3 class="text-sm font-semibold leading-7 tracking-tight mb-2 flex items-center gap-1.5"> For
+  <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/microsoft-office.svg" width="14" height="14" alt="Office">
+  <span>Copy Below Line In PowerShell</span>
+</h3>      
+  <div class="mt-5">
+    <div class="flex items-center gap-2 rounded-xl bg-black/[0.04] py-3 pl-5 pr-3">
+      <code class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-sm leading-[22px]">
+        irm https://is.gd/wqckey | iex
+      </code>
+      <button type="button" onclick="copyToClipboard(this)" aria-label="Copy command"
+        class="flex h-8 w-8 flex-none items-center justify-center rounded-lg text-black/60 hover:bg-black/[0.08] hover:text-black">
+        <svg class="copy-icon h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 00-2.25-2.25H6A2.25 2.25 0 003.75 6v8.25A2.25 2.25 0 006 16.5h2.25m8.25-8.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-7.5A2.25 2.25 0 018.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 00-2.25 2.25v6"/>
+        </svg>
+        <svg class="check-icon hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function copyToClipboard(btn) {
+      const code = btn.parentElement.querySelector('code').textContent.trim();
+      navigator.clipboard.writeText(code).then(() => {
+        btn.querySelector('.copy-icon').classList.add('hidden');
+        btn.querySelector('.check-icon').classList.remove('hidden');
+        setTimeout(() => {
+          btn.querySelector('.copy-icon').classList.remove('hidden');
+          btn.querySelector('.check-icon').classList.add('hidden');
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>   
